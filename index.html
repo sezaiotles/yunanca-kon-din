@@ -5,180 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yunanca Dinleme ve Konuşma Pratiği</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.6; }
-    }
-    .speaking-dot {
-      animation: pulseDot 1.1s infinite ease-in-out;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-sky-200 selection:text-sky-900">
-  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-8 pb-28">
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <div class="max-w-3xl mx-auto px-4 py-6 pb-28">
     <header class="mb-6">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-semibold mb-3">
-        <span>ΕΛΛΗΝΙΚΑ · el-GR</span>
-        <span>•</span>
-        <span>TÜRKÇE · tr-TR</span>
-        <span>•</span>
-        <span>25 Soru</span>
+        <span>ΕΛΛΗΝΙΚΑ · el-GR</span><span>•</span><span>TÜRKÇE · tr-TR</span><span>•</span><span>25 Soru · A1</span>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-        Yunanca Dinleme ve Konuşma Pratiği
-      </h1>
-      <p class="text-sm sm:text-base text-slate-600 mt-1.5">
-        Ses kaydındaki 25 günlük soruyu Yunanca veya Türkçe dinleyin, ses tonunu ve hızını ayarlayarak pratik yapın.
-      </p>
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Yunanca Dinleme ve Konuşma Pratiği</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-1">25 günlük soruyu dinleyin, A1 cevaplarınızı yazın ve sayfa içinde kontrol edin.</p>
     </header>
-
-    <div id="ttsWarningBox" class="hidden mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
-      <div class="flex items-start gap-3">
-        <span class="text-lg leading-none mt-0.5">⚠️</span>
-        <div class="space-y-1">
-          <p class="font-semibold" id="ttsWarningTitle">Ses (TTS) motoru algılanamadı</p>
-          <p id="ttsWarningDesc" class="text-amber-800 leading-relaxed">
-            Tarayıcınız veya cihazınız Web Speech API desteklemiyor ya da Yunanca (<code class="font-mono text-xs bg-amber-100 px-1.5 py-0.5 rounded">el-GR</code>) ses paketi yüklü değil. Okunuş ve Türkçe çevirilerle çalışmaya devam edebilirsiniz.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <div id="statusBanner" class="hidden mb-4 p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-sky-900 text-sm flex items-center justify-between gap-3">
-      <span id="statusBannerText"></span>
-      <button type="button" id="dismissBannerBtn" class="text-xs font-semibold text-sky-700 hover:text-sky-950 px-2 py-1 rounded-lg hover:bg-sky-100 transition">
-        Kapat
-      </button>
-    </div>
 
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="playAllBtn"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            <span id="playAllText">Tümünü Oynat</span>
-          </button>
-
-          <button
-            type="button"
-            id="stopBtn"
-            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-semibold text-sm transition cursor-pointer"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <rect x="6" y="6" width="12" height="12" rx="1.5" />
-            </svg>
-            <span>Durdur</span>
-          </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="playAllBtn" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm cursor-pointer">▶ <span id="playAllText">Tümünü Oynat</span></button>
+          <button type="button" id="stopBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm cursor-pointer">■ Durdur</button>
+          <button type="button" id="checkAllBtn" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm cursor-pointer">✓ Cevapları Kontrol Et</button>
         </div>
-
         <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="prevBtn"
-            class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 font-medium text-sm transition cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            <span>Önceki</span>
-          </button>
-
-          <button
-            type="button"
-            id="nextBtn"
-            class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 font-medium text-sm transition cursor-pointer"
-          >
-            <span>Sonraki</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+          <button type="button" id="prevBtn" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm cursor-pointer">‹ Önceki</button>
+          <button type="button" id="nextBtn" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm cursor-pointer">Sonraki ›</button>
         </div>
       </div>
 
+      <div id="checkSummaryBox" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800"></div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
         <div>
-          <label for="greekVoiceSelect" class="block text-xs font-semibold text-slate-600 mb-2">
-            Yunanca Ses (Voice)
-          </label>
-          <select
-            id="greekVoiceSelect"
-            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
-          >
+          <label for="greekVoiceSelect" class="block text-xs font-semibold text-slate-600 mb-1.5">Yunanca Ses (Voice)</label>
+          <select id="greekVoiceSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800">
             <option value="">Varsayılan Yunanca Ses (el-GR)</option>
           </select>
         </div>
-
         <div>
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+          <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
             <label for="pitchRange">Ses Tonu (Pitch)</label>
-            <span id="pitchValueLabel" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-mono">1.00</span>
+            <span id="pitchValueLabel" class="font-mono">1.00</span>
           </div>
-          <input
-            type="range"
-            id="pitchRange"
-            min="0.7"
-            max="1.3"
-            step="0.05"
-            value="1.0"
-            class="w-full accent-sky-600 cursor-pointer"
-          />
-          <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-            <span>Daha kalın (0.70)</span>
-            <span>Normal (1.00)</span>
-            <span>Daha ince (1.30)</span>
-          </div>
+          <input type="range" id="pitchRange" min="0.7" max="1.3" step="0.05" value="1.0" class="w-full accent-sky-600 cursor-pointer" />
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
         <div>
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+          <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
             <label for="rateRange">Konuşma Hızı</label>
-            <span id="rateValueLabel" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-mono">0.90x</span>
+            <span id="rateValueLabel" class="font-mono">0.90x</span>
           </div>
-          <input
-            type="range"
-            id="rateRange"
-            min="0.6"
-            max="1.2"
-            step="0.05"
-            value="0.9"
-            class="w-full accent-sky-600 cursor-pointer mb-2"
-          />
+          <input type="range" id="rateRange" min="0.6" max="1.2" step="0.05" value="0.9" class="w-full accent-sky-600 cursor-pointer mb-2" />
           <div class="grid grid-cols-4 gap-1.5">
-            <button type="button" data-rate="0.6" class="rate-preset py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">0.6x</button>
-            <button type="button" data-rate="0.8" class="rate-preset py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">0.8x</button>
-            <button type="button" data-rate="1.0" class="rate-preset py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">1.0x</button>
-            <button type="button" data-rate="1.15" class="rate-preset py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">1.15x</button>
+            <button type="button" data-rate="0.6" class="rate-preset py-1.5 rounded-lg text-xs font-semibold border border-slate-200 cursor-pointer">0.6x</button>
+            <button type="button" data-rate="0.8" class="rate-preset py-1.5 rounded-lg text-xs font-semibold border border-slate-200 cursor-pointer">0.8x</button>
+            <button type="button" data-rate="1.0" class="rate-preset py-1.5 rounded-lg text-xs font-semibold border border-slate-200 cursor-pointer">1.0x</button>
+            <button type="button" data-rate="1.15" class="rate-preset py-1.5 rounded-lg text-xs font-semibold border border-slate-200 cursor-pointer">1.15x</button>
           </div>
         </div>
-
         <div>
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+          <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
             <span>Sürekli Oynatmada Bekleme</span>
-            <span id="pauseValueLabel" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-mono">3 sn</span>
+            <span id="pauseValueLabel" class="font-mono">3 sn</span>
           </div>
           <div class="grid grid-cols-3 gap-2 pt-1">
-            <button type="button" data-pause="0" class="pause-option py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">0 sn</button>
-            <button type="button" data-pause="3" class="pause-option py-2 rounded-xl text-xs sm:text-sm font-semibold border border-sky-600 bg-sky-50 text-sky-800 transition cursor-pointer">3 sn</button>
-            <button type="button" data-pause="5" class="pause-option py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">5 sn</button>
+            <button type="button" data-pause="0" class="pause-option py-2 rounded-xl text-xs font-semibold border border-slate-200 cursor-pointer">0 sn</button>
+            <button type="button" data-pause="3" class="pause-option py-2 rounded-xl text-xs font-semibold border border-sky-600 bg-sky-50 text-sky-800 cursor-pointer">3 sn</button>
+            <button type="button" data-pause="5" class="pause-option py-2 rounded-xl text-xs font-semibold border border-slate-200 cursor-pointer">5 sn</button>
           </div>
-          <label class="mt-2.5 inline-flex items-center gap-2 text-xs text-slate-700 font-medium cursor-pointer select-none">
-            <input type="checkbox" id="speakTurkishInPlayAllToggle" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+          <label class="mt-2.5 inline-flex items-center gap-2 text-xs text-slate-700 font-medium cursor-pointer">
+            <input type="checkbox" id="speakTurkishInPlayAllToggle" class="rounded border-slate-300 text-sky-600" />
             <span>Tümünü oynatırken Türkçe anlamı da seslendir</span>
           </label>
         </div>
@@ -186,77 +83,296 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs">
         <div class="flex items-center gap-3">
-          <label class="inline-flex items-center gap-1.5 text-slate-700 font-medium cursor-pointer select-none">
-            <input type="checkbox" id="showPhoneticToggle" checked class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
-            <span>Okunuş</span>
+          <label class="inline-flex items-center gap-1.5 text-slate-700 font-medium cursor-pointer">
+            <input type="checkbox" id="showPhoneticToggle" checked class="rounded border-slate-300 text-sky-600" /><span>Okunuş</span>
           </label>
-          <label class="inline-flex items-center gap-1.5 text-slate-700 font-medium cursor-pointer select-none">
-            <input type="checkbox" id="showTurkishToggle" checked class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
-            <span>Türkçe anlam</span>
+          <label class="inline-flex items-center gap-1.5 text-slate-700 font-medium cursor-pointer">
+            <input type="checkbox" id="showTurkishToggle" checked class="rounded border-slate-300 text-sky-600" /><span>Türkçe anlam</span>
           </label>
-          <label class="inline-flex items-center gap-1.5 text-slate-700 font-medium cursor-pointer select-none">
-            <input type="checkbox" id="showAnswerBoxToggle" checked class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
-            <span>Cevap satırı</span>
+          <label class="inline-flex items-center gap-1.5 text-slate-700 font-medium cursor-pointer">
+            <input type="checkbox" id="showAnswerBoxToggle" checked class="rounded border-slate-300 text-sky-600" /><span>Cevap satırı</span>
           </label>
         </div>
-        <div id="activeIndicator" class="text-slate-500 font-medium">
-          Aktif soru: <span id="activeIndexText" class="font-semibold text-slate-800">#1 / 25</span>
-        </div>
+        <div class="text-slate-500 font-medium">Aktif soru: <span id="activeIndexText" class="font-semibold text-slate-800">#1 / 25</span></div>
       </div>
     </section>
 
     <main id="questionsList" class="space-y-3"></main>
   </div>
 
-  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 py-2.5 px-4 z-30">
+  <div class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 py-2.5 px-4">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2 min-w-0">
-        <span id="liveDot" class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>
-        <span id="footerStatus" class="text-xs sm:text-sm font-medium text-slate-700 truncate">
-          Hazır · Soru 1 / 25
-        </span>
-      </div>
+      <span id="footerStatus" class="text-xs sm:text-sm font-medium text-slate-700 truncate">Hazır · Soru 1 / 25</span>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button
-          type="button"
-          id="footerPrevBtn"
-          class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition cursor-pointer"
-          aria-label="Önceki soru"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          id="footerPlayActiveBtn"
-          class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
-        >
-          Dinle
-        </button>
-        <button
-          type="button"
-          id="footerNextBtn"
-          class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition cursor-pointer"
-          aria-label="Sonraki soru"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+        <button type="button" id="footerPrevBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 cursor-pointer">‹</button>
+        <button type="button" id="footerPlayActiveBtn" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold cursor-pointer">Dinle</button>
+        <button type="button" id="footerNextBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 cursor-pointer">›</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_ANSWERS_KEY = 'yunanca_pratik_cevaplar_v1';
+    const STORAGE_KEY = 'yunanca_pratik_cevaplar_v1';
 
     const QUESTIONS = [
-      { id: 1,  el: "Τι κάνεις;", tr: "Ne yapıyorsun? / Nasılsın?", phonetic: "Ti kánis?" },
-      { id: 2,  el: "Πώς σε λένε;", tr: "Adın ne?", phonetic: "Pós se léne?" },
-      { id: 3,  el: "Από πού είσαι;", tr: "Nerelisin?", phonetic: "Apó pú íse?" },
-      { id: 4,  el: "Είσαι παντρεμένος;", tr: "Evli misin? Erkeğe sorulur.", phonetic: "Íse pandreménos?" },
-      { id: 5,  el: "Είσαι παντρεμένη;", tr: "Evli misin? Kadına sorulur.", phonetic: "Íse pandreméni?" },
-      { id: 6,  el: "Πού μένεις;", tr: "Nerede oturuyorsun?", phonetic: "Pú ménis?" },
-      { id: 7,  el: "Δουλεύεις;", tr: "Çalışıyor musun?", phonetic: "Dulévis?" },
-      { id: 8,  el: "Τι δουλειά κάνεις;", tr: "Ne iş yap
+      { id: 1,  el: 'Τι κάνεις;', ph: 'Ti kánis?', tr: 'Ne yapıyorsun? / Nasılsın?', phInput: 'Örn: Καλά είμαι, ευχαριστώ.', must: ['καλα', 'ειμαι', 'ime', 'kala'], tip: 'A1 örnek: Καλά είμαι, ευχαριστώ. (İyiyim, teşekkür ederim.)' },
+      { id: 2,  el: 'Πώς σε λένε;', ph: 'Pós se léne?', tr: 'Adın ne?', phInput: 'Örn: Με λένε Σεζάι.', must: ['με λενε', 'ειμαι', 'me lene', 'ime'], tip: 'A1 örnek: Με λένε Σεζάι. / Είμαι ο Σεζάι.' },
+      { id: 3,  el: 'Από πού είσαι;', ph: 'Apó pú íse?', tr: 'Nerelisin?', phInput: 'Örn: Είμαι από την Τουρκία.', must: ['ειμαι', 'ime'], tip: 'A1 örnek: Είμαι από την Τουρκία. (Türkiyeliyim.)' },
+      { id: 4,  el: 'Είσαι παντρεμένος;', ph: 'Íse pandreménos?', tr: 'Evli misin? Erkeğe sorulur.', phInput: 'Örn: Ναι, είμαι παντρεμένος.', must: ['παντρεμενος', 'ναι', 'οχι', 'ειμαι', 'pandremenos', 'ne', 'okhi', 'ime'], tip: 'A1 örnek: Ναι, είμαι παντρεμένος. (Erkek için)' },
+      { id: 5,  el: 'Είσαι παντρεμένη;', ph: 'Íse pandreméni?', tr: 'Evli misin? Kadına sorulur.', phInput: 'Örn: Ναι, είμαι παντρεμένη.', must: ['παντρεμενη', 'ναι', 'οχι', 'ειμαι', 'pandremeni', 'ne', 'okhi', 'ime'], tip: 'A1 örnek: Ναι, είμαι παντρεμένη. (Kadın için)' },
+      { id: 6,  el: 'Πού μένεις;', ph: 'Pú ménis?', tr: 'Nerede oturuyorsun?', phInput: 'Örn: Μένω στην Κωνσταντινούπολη.', must: ['μενω', 'meno'], tip: 'A1 örnek: Μένω στην Κωνσταντινούπολη. (İstanbul\'da oturuyorum.)' },
+      { id: 7,  el: 'Δουλεύεις;', ph: 'Dulévis?', tr: 'Çalışıyor musun?', phInput: 'Örn: Ναι, δουλεύω. / Όχι, δεν δουλεύω.', must: ['δουλευω', 'ναι', 'οχι', 'dulevo', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, δουλεύω. / Όχι, δεν δουλεύω.' },
+      { id: 8,  el: 'Τι δουλειά κάνεις;', ph: 'Ti dhulyá kánis?', tr: 'Ne iş yapıyorsun?', phInput: 'Örn: Είμαι μηχανικός.', must: ['ειμαι', 'δουλευω', 'ime', 'dulevo'], tip: 'A1 örnek: Είμαι μηχανικός. / Δουλεύω ως...' },
+      { id: 9,  el: 'Γιατί μαθαίνεις ελληνικά;', ph: 'Yatí mathénis eliniká?', tr: 'Neden Yunanca öğreniyorsun?', phInput: 'Örn: Γιατί ταξιδεύω στην Ελλάδα.', must: ['γιατι', 'yati', 'επειδη', 'epidhi'], tip: 'A1 örnek: Γιατί ταξιδεύω στην Ελλάδα.' },
+      { id: 10, el: 'Το πρωί τι ώρα ξυπνάς συνήθως;', ph: 'To proí ti óra ksipnás siníthos?', tr: 'Sabahları genellikle saat kaçta uyanırsın?', phInput: 'Örn: Ξυπνάω στις οκτώ.', must: ['ξυπναω', 'στις', 'ksipnao', 'stis'], tip: 'A1 örnek: Ξυπνάω στις οκτώ. (Saat 8\'de uyanırım.)' },
+      { id: 11, el: 'Την Κυριακή;', ph: 'Tin Kiryakí?', tr: 'Pazar günü?', phInput: 'Örn: Την Κυριακή ξυπνάω στις δέκα.', must: ['κυριακη', 'ξυπναω', 'στις', 'kiryaki', 'ksipnao', 'stis'], tip: 'A1 örnek: Την Κυριακή ξυπνάω στις δέκα.' },
+      { id: 12, el: 'Τρως κάτι το πρωί;', ph: 'Trós káti to proí?', tr: 'Sabah bir şey yer misin?', phInput: 'Örn: Ναι, τρώω πρωινό.', must: ['τρωω', 'ναι', 'οχι', 'troo', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, τρώω πρωινό. / Όχι, δεν τρώω.' },
+      { id: 13, el: 'Τι τρως;', ph: 'Ti trós?', tr: 'Ne yersin?', phInput: 'Örn: Τρώω ψωμί και τυρί.', must: ['τρωω', 'troo'], tip: 'A1 örnek: Τρώω ψωμί και τυρί.' },
+      { id: 14, el: 'Πού δουλεύεις;', ph: 'Pú dulévis?', tr: 'Nerede çalışıyorsun?', phInput: 'Örn: Δουλεύω στο γραφείο.', must: ['δουλευω', 'στο', 'στη', 'dulevo', 'sto', 'sti'], tip: 'A1 örnek: Δουλεύω στο γραφείο.' },
+      { id: 15, el: 'Τι ώρα φεύγεις από το σπίτι σου το πρωί;', ph: 'Ti óra févjis apó to spíti su to proí?', tr: 'Sabah evinden saat kaçta çıkarsın?', phInput: 'Örn: Φεύγω στις εννέα.', must: ['φευγω', 'στις', 'fevgo', 'stis'], tip: 'A1 örnek: Φεύγω στις εννέα.' },
+      { id: 16, el: 'Πηγαίνεις στο σπίτι σου το μεσημέρι;', ph: 'Piyénis sto spíti su to mesiméri?', tr: 'Öğlen evine gider misin?', phInput: 'Örn: Ναι, πηγαίνω. / Όχι, δεν πηγαίνω.', must: ['πηγαινω', 'ναι', 'οχι', 'piyeno', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, πηγαίνω. / Όχι, δεν πηγαίνω.' },
+      { id: 17, el: 'Πού τρως το μεσημέρι;', ph: 'Pú trós to mesiméri?', tr: 'Öğlen nerede yersin?', phInput: 'Örn: Τρώω στο σπίτι.', must: ['τρωω', 'στο', 'στη', 'troo', 'sto', 'sti'], tip: 'A1 örnek: Τρώω στο σπίτι.' },
+      { id: 18, el: 'Το Σαββατοκύριακο τι κάνεις συνήθως;', ph: 'To Savatokíryako ti kánis siníthos?', tr: 'Hafta sonu genellikle ne yaparsın?', phInput: 'Örn: Κάνω βόλτα.', must: ['κανω', 'πηγαινω', 'μενω', 'kano', 'piyeno', 'meno'], tip: 'A1 örnek: Κάνω βόλτα.' },
+      { id: 19, el: 'Αργείς καμιά φορά στο μάθημα;', ph: 'Arjís kamyá forá sto máthima?', tr: 'Derse bazen geç kalır mısın?', phInput: 'Örn: Όχι, δεν αργώ.', must: ['αργω', 'ναι', 'οχι', 'argo', 'ne', 'okhi'], tip: 'A1 örnek: Όχι, δεν αργώ.' },
+      { id: 20, el: 'Το βράδυ τι κάνεις συνήθως;', ph: 'To vrádhi ti kánis siníthos?', tr: 'Akşamları genellikle ne yaparsın?', phInput: 'Örn: Διαβάζω ή βλέπω τηλεόραση.', must: ['διαβαζω', 'βλεπω', 'μενω', 'πηγαινω', 'kano', 'dhiazo', 'vlepo'], tip: 'A1 örnek: Βλέπω τηλεόραση ή διαβάζω.' },
+      { id: 21, el: 'Πας στο σινεμά;', ph: 'Pás sto sinemá?', tr: 'Sinemaya gider misin?', phInput: 'Örn: Ναι, πάω συχνά.', must: ['παω', 'πηγαινω', 'ναι', 'οχι', 'pao', 'piyeno', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, πάω. / Όχι, δεν πάω.' },
+      { id: 22, el: 'Στο θέατρο;', ph: 'Sto théatro?', tr: 'Tiyatroya?', phInput: 'Örn: Πάω σπάνια στο θέατρο.', must: ['παω', 'πηγαινω', 'ναι', 'οχι', 'pao', 'piyeno', 'ne', 'okhi'], tip: 'A1 örnek: Πάω σπάνια στο θέατρο.' },
+      { id: 23, el: 'Ακούς μουσική;', ph: 'Akús musikí?', tr: 'Müzik dinler misin?', phInput: 'Örn: Ναι, ακούω μουσική.', must: ['ακουω', 'ναι', 'οχι', 'akuo', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, ακούω μουσική.' },
+      { id: 24, el: 'Τι μουσική ακούς;', ph: 'Ti musikí akús?', tr: 'Ne tür müzik dinlersin?', phInput: 'Örn: Ακούω ελληνική μουσική.', must: ['ακουω', 'akuo'], tip: 'A1 örnek: Ακούω ελληνική μουσική.' },
+      { id: 25, el: 'Τι ώρα κοιμάσαι το βράδυ;', ph: 'Ti óra kimáse to vrádhi?', tr: 'Akşam saat kaçta yatarsın veya uyursun?', phInput: 'Örn: Κοιμάμαι στις έντεκα.', must: ['κοιμαμαι', 'στις', 'kimame', 'stis'], tip: 'A1 örnek: Κοιμάμαι στις έντεκα.' }
+    ];
+
+    const listEl = document.getElementById('questionsList');
+    listEl.innerHTML = QUESTIONS.map((q, i) => `
+      <article id="card-${i}" class="q-card rounded-2xl border border-slate-200 bg-white p-4 sm:p-5" data-qid="${q.id}" data-el="${q.el}" data-tr="${q.tr}">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div>
+            <span class="q-badge inline-block px-2 py-0.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 mb-1">${q.id}</span>
+            <p class="text-lg sm:text-xl font-bold text-slate-900">${q.el}</p>
+            <p class="phonetic-line mt-1 text-sm font-medium text-sky-700">Okunuş: <span class="italic">${q.ph}</span></p>
+            <p class="turkish-line mt-1 text-sm text-slate-600">${q.tr}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" class="btn-el px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold text-xs border border-sky-200 cursor-pointer">▶ EL</button>
+            <button type="button" class="btn-tr px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs border border-emerald-200 cursor-pointer">TR</button>
+            <button type="button" class="btn-both px-2.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs border border-slate-200 cursor-pointer">EL→TR</button>
+          </div>
+        </div>
+        <div class="answer-wrap mt-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label class="text-xs font-semibold text-slate-500">A1 Cevabınız</label>
+            <button type="button" class="btn-check-one text-xs font-semibold text-emerald-700 hover:underline cursor-pointer">Kontrol Et</button>
+          </div>
+          <input type="text" placeholder="${q.phInput}" class="ans-input w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <div class="feedback-box hidden mt-2 p-2.5 rounded-xl text-xs leading-relaxed"></div>
+        </div>
+      </article>
+    `).join('');
+
+    const cards = Array.from(document.querySelectorAll('.q-card'));
+    let activeIdx = 0, rate = 0.9, pitch = 1.0, pauseSec = 3, playingAll = false, timer = null, sid = 0;
+
+    function normalizeGreek(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[.,;?!·"'()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function evaluateCard(card) {
+      const qid = Number(card.dataset.qid);
+      const val = card.querySelector('.ans-input').value.trim();
+      const box = card.querySelector('.feedback-box');
+      const rule = QUESTIONS.find((x) => x.id === qid);
+
+      if (!val) {
+        box.className = 'feedback-box mt-2 p-2.5 rounded-xl text-xs bg-slate-100 text-slate-600';
+        box.textContent = 'Boş bırakılmış · ' + (rule ? rule.tip : '');
+        box.classList.remove('hidden');
+        return 'empty';
+      }
+
+      const norm = normalizeGreek(val);
+      const hasGreekScript = /[\u0370-\u03ff\u1f00-\u1fff]/.test(val);
+      const matched = rule ? rule.must.some((k) => k && norm.includes(k)) : false;
+
+      if (matched) {
+        box.className = 'feedback-box mt-2 p-2.5 rounded-xl text-xs bg-emerald-50 border border-emerald-200 text-emerald-900';
+        box.innerHTML = '<strong>A1 Uyumlu:</strong> Temel kalıp yakalandı.' + (!hasGreekScript ? ' <em>(İpucu: Yunanca alfabeyle yazmak okuma pratiğini güçlendirir.)</em>' : '') + ' <span class="block mt-0.5 text-emerald-800">' + rule.tip + '</span>';
+        box.classList.remove('hidden');
+        return 'ok';
+      }
+
+      box.className = 'feedback-box mt-2 p-2.5 rounded-xl text-xs bg-amber-50 border border-amber-200 text-amber-900';
+      box.innerHTML = '<strong>Gözden Geçir:</strong> A1 temel fiil/yanıt kalıbı net eşleşmedi.' + (rule ? ' <span class="block mt-0.5">' + rule.tip + '</span>' : '');
+      box.classList.remove('hidden');
+      return 'check';
+    }
+
+    function evaluateAllCards() {
+      let okCount = 0, checkCount = 0, emptyCount = 0;
+      cards.forEach((c) => {
+        const res = evaluateCard(c);
+        if (res === 'ok') okCount++;
+        else if (res === 'check') checkCount++;
+        else emptyCount++;
+      });
+      const sum = document.getElementById('checkSummaryBox');
+      sum.innerHTML = '<strong>Kontrol Özeti:</strong> ' + okCount + ' A1 uyumlu · ' + checkCount + ' gözden geçirilecek · ' + emptyCount + ' boş';
+      sum.classList.remove('hidden');
+    }
+
+    function loadSaved() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function saveOne(qid, val) {
+      try {
+        const d = loadSaved();
+        if (val.trim()) d[qid] = val; else delete d[qid];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+      } catch (e) {}
+    }
+
+    const saved = loadSaved();
+    cards.forEach((card, i) => {
+      const inp = card.querySelector('.ans-input');
+      const qid = card.dataset.qid;
+      inp.value = saved[qid] || '';
+      inp.addEventListener('input', () => saveOne(qid, inp.value));
+      inp.addEventListener('focus', () => selectCard(i, false));
+      card.querySelector('.btn-check-one').addEventListener('click', (e) => {
+        e.stopPropagation();
+        evaluateCard(card);
+      });
+      card.addEventListener('click', (e) => {
+        if (!e.target.closest('button') && !e.target.closest('input')) selectCard(i, false);
+      });
+      card.querySelector('.btn-el').addEventListener('click', () => playCard(i, 'el'));
+      card.querySelector('.btn-tr').addEventListener('click', () => playCard(i, 'tr'));
+      card.querySelector('.btn-both').addEventListener('click', () => playCard(i, 'both'));
+    });
+
+    function refresh() {
+      cards.forEach((c, i) => {
+        const act = i === activeIdx;
+        c.className = act
+          ? 'q-card rounded-2xl border border-sky-500 bg-sky-50/40 p-4 sm:p-5 shadow-sm'
+          : 'q-card rounded-2xl border border-slate-200 bg-white p-4 sm:p-5';
+        const badge = c.querySelector('.q-badge');
+        if (badge) {
+          badge.className = act
+            ? 'q-badge inline-block px-2 py-0.5 rounded-lg text-xs font-bold bg-sky-600 text-white mb-1'
+            : 'q-badge inline-block px-2 py-0.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 mb-1';
+        }
+      });
+      document.getElementById('activeIndexText').textContent = '#' + (activeIdx + 1) + ' / ' + cards.length;
+      document.getElementById('footerStatus').textContent = (playingAll ? 'Oynatılıyor' : 'Hazır') + ' · Soru ' + (activeIdx + 1) + ' / ' + cards.length;
+      const playAllSpan = document.getElementById('playAllText');
+      if (playAllSpan) playAllSpan.textContent = playingAll ? 'Oynatılıyor...' : 'Tümünü Oynat';
+    }
+
+    function selectCard(i, scroll) {
+      activeIdx = Math.max(0, Math.min(cards.length - 1, i));
+      refresh();
+      if (scroll) cards[activeIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function stopSpeech(resetAll = true) {
+      sid++;
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (resetAll) playingAll = false;
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      refresh();
+    }
+
+    function speak(text, lang, mySid) {
+      return new Promise((res) => {
+        if (!('speechSynthesis' in window) || mySid !== sid) return res();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = rate;
+        u.pitch = pitch;
+        u.onend = res;
+        u.onerror = res;
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    async function playCard(i, mode) {
+      stopSpeech(true);
+      selectCard(i, true);
+      const mySid = sid;
+      const elText = cards[i].dataset.el;
+      const trText = cards[i].dataset.tr;
+      if (mode === 'el' || mode === 'both') await speak(elText, 'el-GR', mySid);
+      if (mode === 'both' && mySid === sid) await speak(trText, 'tr-TR', mySid);
+      if (mode === 'tr' && mySid === sid) await speak(trText, 'tr-TR', mySid);
+    }
+
+    async function togglePlayAll() {
+      if (playingAll) return stopSpeech(true);
+      stopSpeech(false);
+      playingAll = true;
+      const mySid = sid;
+      const withTr = document.getElementById('speakTurkishInPlayAllToggle').checked;
+      for (let i = activeIdx; i < cards.length; i++) {
+        if (!playingAll || mySid !== sid) break;
+        selectCard(i, true);
+        await speak(cards[i].dataset.el, 'el-GR', mySid);
+        if (withTr && playingAll && mySid === sid) await speak(cards[i].dataset.tr, 'tr-TR', mySid);
+        if (!playingAll || mySid !== sid) break;
+        if (i < cards.length - 1 && pauseSec > 0) {
+          await new Promise((r) => { timer = setTimeout(r, pauseSec * 1000); });
+        }
+      }
+      if (mySid === sid) { playingAll = false; refresh(); }
+    }
+
+    document.getElementById('checkAllBtn').onclick = evaluateAllCards;
+    document.getElementById('playAllBtn').onclick = togglePlayAll;
+    document.getElementById('stopBtn').onclick = () => stopSpeech(true);
+    document.getElementById('prevBtn').onclick = () => { stopSpeech(true); selectCard(activeIdx - 1, true); };
+    document.getElementById('nextBtn').onclick = () => { stopSpeech(true); selectCard(activeIdx + 1, true); };
+    document.getElementById('footerPrevBtn').onclick = () => { stopSpeech(true); selectCard(activeIdx - 1, true); };
+    document.getElementById('footerNextBtn').onclick = () => { stopSpeech(true); selectCard(activeIdx + 1, true); };
+    document.getElementById('footerPlayActiveBtn').onclick = () => playCard(activeIdx, 'el');
+
+    document.getElementById('pitchRange').oninput = (e) => { pitch = Number(e.target.value); document.getElementById('pitchValueLabel').textContent = pitch.toFixed(2); };
+    document.getElementById('rateRange').oninput = (e) => { rate = Number(e.target.value); document.getElementById('rateValueLabel').textContent = rate.toFixed(2) + 'x'; };
+    document.querySelectorAll('.rate-preset').forEach((b) => {
+      b.onclick = () => { rate = Number(b.dataset.rate); document.getElementById('rateRange').value = rate; document.getElementById('rateValueLabel').textContent = rate.toFixed(2) + 'x'; };
+    });
+    document.querySelectorAll('.pause-option').forEach((b) => {
+      b.onclick = () => {
+        pauseSec = Number(b.dataset.pause);
+        document.getElementById('pauseValueLabel').textContent = pauseSec + ' sn';
+        document.querySelectorAll('.pause-option').forEach((x) => {
+          x.className = Number(x.dataset.pause) === pauseSec
+            ? 'pause-option py-2 rounded-xl text-xs font-semibold border border-sky-600 bg-sky-50 text-sky-800 cursor-pointer'
+            : 'pause-option py-2 rounded-xl text-xs font-semibold border border-slate-200 cursor-pointer';
+        });
+      };
+    });
+
+    document.getElementById('showPhoneticToggle').onchange = (e) => document.querySelectorAll('.phonetic-line').forEach((x) => x.classList.toggle('hidden', !e.target.checked));
+    document.getElementById('showTurkishToggle').onchange = (e) => document.querySelectorAll('.turkish-line').forEach((x) => x.classList.toggle('hidden', !e.target.checked));
+    document.getElementById('showAnswerBoxToggle').onchange = (e) => document.querySelectorAll('.answer-wrap').forEach((x) => x.classList.toggle('hidden', !e.target.checked));
+
+    if ('speechSynthesis' in window) {
+      const fillVoices = () => {
+        const sel = document.getElementById('greekVoiceSelect');
+        const elVoices = (window.speechSynthesis.getVoices() || []).filter((v) => v.lang && v.lang.toLowerCase().startsWith('el'));
+        if (elVoices.length) {
+          sel.innerHTML = elVoices.map((v, idx) => `<option value="${idx}">${v.name} (${v.lang})</option>`).join('');
+        }
+      };
+      fillVoices();
+      window.speechSynthesis.onvoiceschanged = fillVoices;
+    }
+    refresh();
+  </script>
+</body>
+</html>
