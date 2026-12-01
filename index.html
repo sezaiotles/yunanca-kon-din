@@ -13,10 +13,10 @@
   <div class="max-w-3xl mx-auto px-4 py-6 pb-28">
     <header class="mb-6">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-semibold mb-3">
-        <span>ΕΛΛΗΝΙΚΑ · el-GR</span><span>•</span><span>TÜRKÇE · tr-TR</span><span>•</span><span>24 Soru · A1</span>
+        <span>ΕΛΛΗΝΙΚΑ · el-GR</span><span>•</span><span>TÜRKÇE · tr-TR</span><span>•</span><span>21 Soru · A1</span>
       </div>
       <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Yunanca Dinleme ve Konuşma Pratiği</h1>
-      <p class="text-sm sm:text-base text-slate-600 mt-1">24 günlük soruyu dinleyin, A1 cevaplarınızı yazın ve sayfa içinde kontrol edin.</p>
+      <p class="text-sm sm:text-base text-slate-600 mt-1">21 günlük soruyu dinleyin, A1 cevaplarınızı yazın ve sayfa içinde kontrol edin.</p>
     </header>
 
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-6 space-y-4">
@@ -93,7 +93,7 @@
             <input type="checkbox" id="showAnswerBoxToggle" checked class="rounded border-slate-300 text-sky-600" /><span>Cevap satırı</span>
           </label>
         </div>
-        <div class="text-slate-500 font-medium">Aktif soru: <span id="activeIndexText" class="font-semibold text-slate-800">#1 / 24</span></div>
+        <div class="text-slate-500 font-medium">Aktif soru: <span id="activeIndexText" class="font-semibold text-slate-800">#1 / 21</span></div>
       </div>
     </section>
 
@@ -102,7 +102,7 @@
 
   <div class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 py-2.5 px-4">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
-      <span id="footerStatus" class="text-xs sm:text-sm font-medium text-slate-700 truncate">Hazır · Soru 1 / 24</span>
+      <span id="footerStatus" class="text-xs sm:text-sm font-medium text-slate-700 truncate">Hazır · Soru 1 / 21</span>
       <div class="flex items-center gap-1.5 shrink-0">
         <button type="button" id="footerPrevBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 cursor-pointer">‹</button>
         <button type="button" id="footerPlayActiveBtn" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold cursor-pointer">Dinle</button>
@@ -112,7 +112,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'yunanca_pratik_cevaplar_v2';
+    const STORAGE_KEY = 'yunanca_pratik_cevaplar_v5';
 
     const QUESTIONS = [
       { id: 1,  el: 'Τι κάνεις;', ph: 'Ti kánis?', tr: 'Ne yapıyorsun? / Nasılsın?', phInput: 'Örn: Καλά είμαι, ευχαριστώ./ετσι κι ετσι', must: ['καλα', 'ειμαι', 'ime', 'kala'], tip: 'A1 örnek: Καλά είμαι, ευχαριστώ. (İyiyim, teşekkür ederim.)' },
@@ -125,20 +125,17 @@
       { id: 8,  el: 'Τι δουλειά κάνεις;', ph: 'Ti dhulyá kánis?', tr: 'Ne iş yapıyorsun?', phInput: 'Örn: Είμαι μηχανικός.', must: ['ειμαι', 'δουλευω', 'ime', 'dulevo'], tip: 'A1 örnek: Είμαι μηχανικός. / Δουλεύω ως...' },
       { id: 9,  el: 'Γιατί μαθαίνεις ελληνικά;', ph: 'Yatí mathénis eliniká?', tr: 'Neden Yunanca öğreniyorsun?', phInput: 'Örn: Γιατί ταξιδεύω στην Ελλάδα.', must: ['γιατι', 'yati', 'επειδη', 'epidhi'], tip: 'A1 örnek: Γιατί ταξιδεύω στην Ελλάδα.' },
       { id: 10, el: 'Το πρωί τι ώρα ξυπνάς συνήθως; Την Κυριακή;', ph: 'To proí ti óra ksipnás siníthos? Tin Kiryakí?', tr: 'Sabahları genellikle saat kaçta uyanırsın? Pazar günü?', phInput: 'Örn: Ξυπνάω στις οκτώ. Την Κυριακή στις δέκα.', must: ['ξυπναω', 'στις', 'κυριακη', 'ksipnao', 'stis', 'kiryaki'], tip: 'A1 örnek: Ξυπνάω στις οκτώ. Την Κυριακή στις δέκα.' },
-      { id: 11, el: 'Τρως κάτι το πρωί;', ph: 'Trós káti to proí?', tr: 'Sabah bir şey yer misin?', phInput: 'Örn: Ναι, τρώω πρωινό.', must: ['τρωω', 'ναι', 'οχι', 'troo', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, τρώω πρωινό. / Όχι, δεν τρώω.' },
-      { id: 12, el: 'Τι τρως;', ph: 'Ti trós?', tr: 'Ne yersin?', phInput: 'Örn: Τρώω ψωμί και τυρί.', must: ['τρωω', 'troo'], tip: 'A1 örnek: Τρώω ψωμί και τυρί.' },
-      { id: 13, el: 'Πού δουλεύεις;', ph: 'Pú dulévis?', tr: 'Nerede çalışıyorsun?', phInput: 'Örn: Δουλεύω στο γραφείο.', must: ['δουλευω', 'στο', 'στη', 'dulevo', 'sto', 'sti'], tip: 'A1 örnek: Δουλεύω στο γραφείο.' },
-      { id: 14, el: 'Τι ώρα φεύγεις από το σπίτι σου το πρωί;', ph: 'Ti óra févjis apó to spíti su to proí?', tr: 'Sabah evinden saat kaçta çıkarsın?', phInput: 'Örn: Φεύγω στις εννέα.', must: ['φευγω', 'στις', 'fevgo', 'stis'], tip: 'A1 örnek: Φεύγω στις εννέα.' },
-      { id: 15, el: 'Πηγαίνεις στο σπίτι σου το μεσημέρι;', ph: 'Piyénis sto spíti su to mesiméri?', tr: 'Öğlen evine gider misin?', phInput: 'Örn: Ναι, πηγαίνω. / Όχι, δεν πηγαίνω.', must: ['πηγαινω', 'ναι', 'οχι', 'piyeno', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, πηγαίνω. / Όχι, δεν πηγαίνω.' },
-      { id: 16, el: 'Πού τρως το μεσημέρι;', ph: 'Pú trós to mesiméri?', tr: 'Öğlen nerede yersin?', phInput: 'Örn: Τρώω στο σπίτι.', must: ['τρωω', 'στο', 'στη', 'troo', 'sto', 'sti'], tip: 'A1 örnek: Τρώω στο σπίτι.' },
-      { id: 17, el: 'Το Σαββατοκύριακο τι κάνεις συνήθως;', ph: 'To Savatokíryako ti kánis siníthos?', tr: 'Hafta sonu genellikle ne yaparsın?', phInput: 'Örn: Κάνω βόλτα.', must: ['κανω', 'πηγαινω', 'μενω', 'kano', 'piyeno', 'meno'], tip: 'A1 örnek: Κάνω βόλτα.' },
-      { id: 18, el: 'Αργείς καμιά φορά στο μάθημα;', ph: 'Arjís kamyá forá sto máthima?', tr: 'Derse bazen geç kalır mısın?', phInput: 'Örn: Όχι, δεν αργώ.', must: ['αργω', 'ναι', 'οχι', 'argo', 'ne', 'okhi'], tip: 'A1 örnek: Όχι, δεν αργώ.' },
-      { id: 19, el: 'Το βράδυ τι κάνεις συνήθως;', ph: 'To vrádhi ti kánis siníthos?', tr: 'Akşamları genellikle ne yaparsın?', phInput: 'Örn: Διαβάζω ή βλέπω τηλεόραση.', must: ['διαβαζω', 'βλεπω', 'μενω', 'πηγαινω', 'kano', 'dhiazo', 'vlepo'], tip: 'A1 örnek: Βλέπω τηλεόραση ή διαβάζω.' },
-      { id: 20, el: 'Πας στο σινεμά;', ph: 'Pás sto sinemá?', tr: 'Sinemaya gider misin?', phInput: 'Örn: Ναι, πάω συχνά.', must: ['παω', 'πηγαινω', 'ναι', 'οχι', 'pao', 'piyeno', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, πάω. / Όχι, δεν πάω.' },
-      { id: 21, el: 'Στο θέατρο;', ph: 'Sto théatro?', tr: 'Tiyatroya?', phInput: 'Örn: Πάω σπάνια στο θέατρο.', must: ['παω', 'πηγαινω', 'ναι', 'οχι', 'pao', 'piyeno', 'ne', 'okhi'], tip: 'A1 örnek: Πάω σπάνια στο θέατρο.' },
-      { id: 22, el: 'Ακούς μουσική;', ph: 'Akús musikí?', tr: 'Müzik dinler misin?', phInput: 'Örn: Ναι, ακούω μουσική.', must: ['ακουω', 'ναι', 'οχι', 'akuo', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, ακούω μουσική.' },
-      { id: 23, el: 'Τι μουσική ακούς;', ph: 'Ti musikí akús?', tr: 'Ne tür müzik dinlersin?', phInput: 'Örn: Ακούω ελληνική μουσική.', must: ['ακουω', 'akuo'], tip: 'A1 örnek: Ακούω ελληνική μουσική.' },
-      { id: 24, el: 'Τι ώρα κοιμάσαι το βράδυ;', ph: 'Ti óra kimáse to vrádhi?', tr: 'Akşam saat kaçta yatarsın veya uyursun?', phInput: 'Örn: Κοιμάμαι στις έντεκα.', must: ['κοιμαμαι', 'στις', 'kimame', 'stis'], tip: 'A1 örnek: Κοιμάμαι στις έντεκα.' }
+      { id: 11, el: 'Τρως κάτι το πρωί; Τι τρως;', ph: 'Trós káti to proí? Ti trós?', tr: 'Sabah bir şey yer misin? Ne yersin?', phInput: 'Örn: Ναι, τρώω ψωμί και τυρί.', must: ['τρωω', 'ναι', 'οχι', 'troo', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, τρώω ψωμί και τυρί. / Όχι, δεν τρώω.' },
+      { id: 12, el: 'Πού δουλεύεις;', ph: 'Pú dulévis?', tr: 'Nerede çalışıyorsun?', phInput: 'Örn: Δουλεύω στο γραφείο.', must: ['δουλευω', 'στο', 'στη', 'dulevo', 'sto', 'sti'], tip: 'A1 örnek: Δουλεύω στο γραφείο.' },
+      { id: 13, el: 'Τι ώρα φεύγεις από το σπίτι σου το πρωί;', ph: 'Ti óra févjis apó to spíti su to proí?', tr: 'Sabah evinden saat kaçta çıkarsın?', phInput: 'Örn: Φεύγω στις εννέα.', must: ['φευγω', 'στις', 'fevgo', 'stis'], tip: 'A1 örnek: Φεύγω στις εννέα.' },
+      { id: 14, el: 'Πηγαίνεις στο σπίτι σου το μεσημέρι;', ph: 'Piyénis sto spíti su to mesiméri?', tr: 'Öğlen evine gider misin?', phInput: 'Örn: Ναι, πηγαίνω. / Όχι, δεν πηγαίνω.', must: ['πηγαινω', 'ναι', 'οχι', 'piyeno', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, πηγαίνω. / Όχι, δεν πηγαίνω.' },
+      { id: 15, el: 'Πού τρως το μεσημέρι;', ph: 'Pú trós to mesiméri?', tr: 'Öğlen nerede yersin?', phInput: 'Örn: Τρώω στο σπίτι.', must: ['τρωω', 'στο', 'στη', 'troo', 'sto', 'sti'], tip: 'A1 örnek: Τρώω στο σπίτι.' },
+      { id: 16, el: 'Το Σαββατοκύριακο τι κάνεις συνήθως;', ph: 'To Savatokíryako ti kánis siníthos?', tr: 'Hafta sonu genellikle ne yaparsın?', phInput: 'Örn: Κάνω βόλτα.', must: ['κανω', 'πηγαινω', 'μενω', 'kano', 'piyeno', 'meno'], tip: 'A1 örnek: Κάνω βόλτα.' },
+      { id: 17, el: 'Αργείς καμιά φορά στο μάθημα;', ph: 'Arjís kamyá forá sto máthima?', tr: 'Derse bazen geç kalır mısın?', phInput: 'Örn: Όχι, δεν αργώ.', must: ['αργω', 'ναι', 'οχι', 'argo', 'ne', 'okhi'], tip: 'A1 örnek: Όχι, δεν αργώ.' },
+      { id: 18, el: 'Το βράδυ τι κάνεις συνήθως;', ph: 'To vrádhi ti kánis siníthos?', tr: 'Akşamları genellikle ne yaparsın?', phInput: 'Örn: Διαβάζω ή βλέπω τηλεόραση.', must: ['διαβαζω', 'βλεπω', 'μενω', 'πηγαινω', 'kano', 'dhiazo', 'vlepo'], tip: 'A1 örnek: Βλέπω τηλεόραση ή διαβάζω.' },
+      { id: 19, el: 'Πας στο σινεμά; Στο θέατρο;', ph: 'Pás sto sinemá? Sto théatro?', tr: 'Sinemaya gider misin? Tiyatroya?', phInput: 'Örn: Ναι, πάω συχνά στο σινεμά και σπάνια στο θέατρο.', must: ['παω', 'πηγαινω', 'ναι', 'οχι', 'pao', 'piyeno', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, πάω συχνά. / Πάω σπάνια στο θέατρο.' },
+      { id: 20, el: 'Ακούς μουσική; Τι μουσική ακούς;', ph: 'Akús musikí? Ti musikí akús?', tr: 'Müzik dinler misin? Ne tür müzik dinlersin?', phInput: 'Örn: Ναι, ακούω ελληνική μουσική.', must: ['ακουω', 'ναι', 'οχι', 'akuo', 'ne', 'okhi'], tip: 'A1 örnek: Ναι, ακούω μουσική. / Ακούω ελληνική μουσική.' },
+      { id: 21, el: 'Τι ώρα κοιμάσαι το βράδυ;', ph: 'Ti óra kimáse to vrádhi?', tr: 'Akşam saat kaçta yatarsın veya uyursun?', phInput: 'Örn: Κοιμάμαι στις έντεκα.', must: ['κοιμαμαι', 'στις', 'kimame', 'stis'], tip: 'A1 örnek: Κοιμάμαι στις έντεκα.' }
     ];
 
     const listEl = document.getElementById('questionsList');
@@ -375,4 +372,4 @@
   </script>
 </body>
 </html>
-```[cite: 1]
+```[cite: 2, 3]
